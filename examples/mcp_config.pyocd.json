@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "stm32-probe": {
+      "command": "stm32-probe-mcp",
+      "args": [
+        "--backend",
+        "pyocd",
+        "--elf",
+        "D:/work/firmware/build/firmware.elf",
+        "--target",
+        "stm32f103rc",
+        "--frequency",
+        "1000000"
+      ]
+    }
+  }
+}

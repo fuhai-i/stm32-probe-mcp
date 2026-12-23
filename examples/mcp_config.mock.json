@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "stm32-probe-mock": {
+      "command": "stm32-probe-mcp",
+      "args": ["--backend", "mock"]
+    }
+  }
+}

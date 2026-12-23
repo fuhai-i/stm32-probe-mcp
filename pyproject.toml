@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stm32-probe-mcp"
+version = "0.1.0"
+description = "Read-only MCP server for inspecting STM32 firmware variables via ELF symbols and ST-Link/SWD, with a deterministic mock backend."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "fuhai-i" }]
+keywords = ["stm32", "mcp", "model-context-protocol", "st-link", "swd", "pyocd", "elf", "embedded"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Debuggers",
+    "Topic :: Software Development :: Embedded Systems",
+]
+dependencies = [
+    "mcp>=1.27,<2",
+    "pyelftools>=0.31",
+]
+
+[project.optional-dependencies]
+# Only needed for --backend pyocd. Mock mode works without pyOCD installed.
+hardware = ["pyocd>=0.46,<1"]
+# Tests use only the Python standard library (unittest) plus the package deps.
+test = []
+
+[project.scripts]
+stm32-probe-mcp = "stm32_probe_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/fuhai-i/stm32-probe-mcp"
+Repository = "https://github.com/fuhai-i/stm32-probe-mcp"
+Issues = "https://github.com/fuhai-i/stm32-probe-mcp/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+stm32_probe_mcp = ["fixtures/*.elf", "fixtures/*.c", "fixtures/*.ld", "fixtures/README.md"]
